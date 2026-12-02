@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"/>
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
 <meta name="apple-mobile-web-app-title" content="Reception Suite"/>
@@ -53,21 +53,19 @@ body.dark{
   --border:#38305a;--border2:#4e4480;--text:#e8e0ff;--muted:#504878;--scroll:#4e4480;
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;height:100vh;height:100dvh;overflow:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{font-family:var(--sans);background:var(--bg);color:var(--txt);transition:background .25s,color .25s;overflow-wrap:break-word}
-h1,h2,h3,.htitle,.home-h1,.home-eyebrow,.form-title{text-wrap:balance}
-code,a,.rel{overflow-wrap:anywhere}
+html,body{height:100%;overflow:hidden}
+body{font-family:var(--sans);background:var(--bg);color:var(--txt);transition:background .25s,color .25s}
 ::-webkit-scrollbar{width:4px;height:4px}
 ::-webkit-scrollbar-thumb{background:var(--scroll);border-radius:4px}
 ::-webkit-scrollbar-track{background:transparent}
 ::-webkit-scrollbar-button{display:none}
 
 /* ═══ APP SHELL ═══ */
-#app-shell{display:flex;height:100vh;height:100dvh;overflow:hidden}
+#app-shell{display:flex;height:100vh;overflow:hidden}
 
 /* ─── Sidebar ─── */
 #sidebar{
-  width:260px;min-width:260px;height:100vh;height:100dvh;
+  width:260px;min-width:260px;height:100vh;
   background:#ffffff;border-right:1px solid #e8e2d4;
   display:flex;flex-direction:column;overflow:hidden;
   transition:width .25s ease,min-width .25s ease;
@@ -161,8 +159,8 @@ body.dark .sb-toggle{background:#1a1714;border-color:#3c3628;color:#9e9488;}
 .sb-toggle:hover{background:rgba(181,136,62,.12);color:#b5883e;border-color:#b5883e;}
 
 /* ─── Main ─── */
-#main-content{flex:1;position:relative;height:100vh;height:100dvh;overflow:hidden;min-width:0}
-.screen{position:absolute;inset:0;overflow-y:auto;display:none;background:inherit;-webkit-overflow-scrolling:touch}
+#main-content{flex:1;position:relative;height:100vh;overflow:hidden;min-width:0}
+.screen{position:absolute;inset:0;overflow-y:auto;display:none;background:inherit}
 .screen.active{display:block}
 
 /* ─── Mobile topbar ─── */
@@ -182,219 +180,37 @@ body.dark .mt-screen-name{color:#f4ede0;}
 #mobile-drawer.open .md-panel{transform:none}
 
 /* ─── Bottom nav ─── */
+/* ── Bottom Nav ── */
 #bottom-nav{
   display:none;position:fixed;bottom:0;left:0;right:0;
-  height:calc(56px + env(safe-area-inset-bottom, 0px));
-  padding-bottom:env(safe-area-inset-bottom, 0px);
-  padding-left:env(safe-area-inset-left, 0px);
-  padding-right:env(safe-area-inset-right, 0px);
+  height:calc(54px + env(safe-area-inset-bottom));
+  padding-bottom:env(safe-area-inset-bottom);
   z-index:300;background:var(--surf);
   border-top:1.5px solid var(--bdr);
 }
 .bn-btn{
-  flex:1 1 0;min-width:0;min-height:48px;
+  flex:1 1 0;min-width:0;
   display:flex;flex-direction:column;align-items:center;
   justify-content:center;gap:1px;
   background:none;border:none;color:var(--mut);cursor:pointer;
-  font-family:var(--sans);font-size:9.5px;font-weight:700;
-  letter-spacing:.2px;transition:color .15s,transform .12s;padding:6px 2px 4px;
-  white-space:nowrap;overflow:hidden;touch-action:manipulation;
+  font-family:var(--sans);font-size:9px;font-weight:700;
+  letter-spacing:.2px;transition:color .15s;padding:6px 2px 4px;
+  white-space:nowrap;overflow:hidden;
 }
 .bn-icon{font-size:20px;line-height:1}
-.bn-btn:active{transform:scale(0.92)}
 .bn-btn.active{color:#b5883e}
 .bn-btn.active .bn-icon{transform:scale(1.12);transition:transform .15s}
 /* Unread dot on WA button */
 .bn-wa-dot{width:7px;height:7px;background:#25d366;border-radius:50%;
   position:absolute;top:4px;right:calc(50% - 14px);}
 
-/* ─── Home hero actions ─── */
-.hero-act-btn{
-  width:38px;height:38px;border-radius:11px;
-  background:var(--card,#f0ece4);border:1.5px solid var(--bdr,#e0d9cc);
-  display:flex;align-items:center;justify-content:center;
-  cursor:pointer;font-size:16px;transition:all .15s;flex-shrink:0;
-}
-body.dark .hero-act-btn{background:#211d18;border-color:#3c3628;}
-.hero-act-btn:hover{background:rgba(181,136,62,.15);border-color:#b5883e;}
-.hero-act-btn:active{transform:scale(0.92);}
-
-/* ─── Attendance Status Circle Buttons ─── */
-.att-status-btn{
-  width:36px;height:36px;flex-shrink:0;border-radius:50%;
-  font-size:13px;font-weight:800;cursor:pointer;
-  display:flex;align-items:center;justify-content:center;padding:0;
-  transition:transform .12s;touch-action:manipulation;
-}
-.att-status-btn:active{transform:scale(0.88);}
-
 @media(max-width:768px){
-  /* Prevent iOS zoom on focus */
-  input:not([type="checkbox"]):not([type="radio"]), select, textarea {
-    font-size:16px!important;
-  }
-
-  /* Safe Area scroll paddings for soft keyboards */
-  html, .screen, .main-wrap {
-    scroll-padding-bottom:calc(66px + env(safe-area-inset-bottom, 0px));
-    scroll-padding-top:calc(58px + env(safe-area-inset-top, 0px));
-  }
-
   #sidebar{display:none!important}
   #mobile-topbar{display:none!important}
   #bottom-nav{display:flex!important;align-items:stretch}
-  .screen{
-    top:0;
-    bottom:calc(56px + env(safe-area-inset-bottom, 0px));
-    padding-left:env(safe-area-inset-left, 0px);
-    padding-right:env(safe-area-inset-right, 0px);
-  }
-
-  /* Safe-area padding for screen headers */
-  #screen-rec .hdr,
-  #screen-ref .hdr,
-  .att-header,
-  .dl-header {
-    height:auto!important;
-    min-height:calc(52px + env(safe-area-inset-top, 0px))!important;
-    padding-top:env(safe-area-inset-top, 0px)!important;
-  }
-  #screen-ref .tabs {
-    top:calc(52px + env(safe-area-inset-top, 0px))!important;
-  }
-
-  /* Module headers mobile fit */
-  #screen-rec .hdr {
-    padding-left:max(10px, env(safe-area-inset-left, 0px))!important;
-    padding-right:max(10px, env(safe-area-inset-right, 0px))!important;
-    gap:6px!important;
-  }
-  #screen-rec #stim {display:none!important}
-  #screen-rec #theme-btn {padding:5px 8px!important;font-size:11px!important}
-  #screen-rec #tbadge {padding:3px 6px!important;font-size:10px!important}
-
-  #screen-ref .hdr {
-    padding-left:max(10px, env(safe-area-inset-left, 0px))!important;
-    padding-right:max(10px, env(safe-area-inset-right, 0px))!important;
-    gap:6px!important;
-  }
-
-  .att-header {
-    padding-left:max(10px, env(safe-area-inset-left, 0px))!important;
-    padding-right:max(10px, env(safe-area-inset-right, 0px))!important;
-    gap:6px!important;
-  }
-  .att-header-title {
-    font-size:14px!important;
-    white-space:nowrap!important;
-    overflow:hidden!important;
-    text-overflow:ellipsis!important;
-  }
-  #att-date-input {
-    padding:6px 7px!important;
-    font-size:13px!important;
-    max-width:126px!important;
-    min-width:0!important;
-  }
-  .att-header button {padding:6px 8px!important}
-
-  .dl-header {
-    padding-left:max(10px, env(safe-area-inset-left, 0px))!important;
-    padding-right:max(10px, env(safe-area-inset-right, 0px))!important;
-    gap:6px!important;
-  }
-  .dl-header-title {
-    font-size:14px!important;
-    white-space:nowrap!important;
-    overflow:hidden!important;
-    text-overflow:ellipsis!important;
-  }
-
-  /* Attendance touch targets */
-  .att-status-btn {
-    width:40px!important;
-    height:40px!important;
-    font-size:14px!important;
-  }
-
-  /* Due List Checkboxes */
-  .dl-chk {width:22px!important;height:22px!important}
-  .dl-select-mode .dl-card-inner {padding-left:42px!important}
-
-  /* Home Hero on mobile */
-  .home-hero{padding:max(18px, calc(16px + env(safe-area-inset-top, 0px))) 16px 18px!important}
-  .home-h1{font-size:clamp(20px, 6vw, 26px)!important}
-  .home-body{padding:16px 14px 28px!important}
-  .app-card{padding:18px 16px 16px!important;border-radius:16px!important}
-  .app-card:active{transform:scale(0.98)}
-
-  /* Settings Screen */
-  #screen-settings{padding-bottom:calc(70px + env(safe-area-inset-bottom, 0px))!important}
-  #screen-settings > div{padding:max(16px, calc(12px + env(safe-area-inset-top, 0px))) 14px 40px!important}
-
-  /* Toasts above bottom nav */
-  #toast{
-    bottom:calc(72px + env(safe-area-inset-bottom, 0px))!important;
-    max-width:calc(100vw - 32px);
-    white-space:normal!important;
-    text-align:center;
-  }
-  #ref-toast{
-    bottom:calc(72px + env(safe-area-inset-bottom, 0px))!important;
-    max-width:calc(100vw - 32px);
-    white-space:normal!important;
-  }
-
-  /* Mobile Modals */
-  .modal-ov,
-  #qp-modal,
-  #gp-sib-modal,
-  #gp-wa-modal,
-  #att-settings-modal,
-  #att-stats-modal,
-  #att-calendar-modal,
-  #att-day-edit-modal,
-  #att-bus-report-modal,
-  #att-bus-students-modal,
-  #dl-settings-modal,
-  #dl-txn-detail-modal,
-  #refno-popup-ov,
-  #pw-prompt-ov,
-  #dl-wa-progress {
-    padding:max(10px, env(safe-area-inset-top, 0px)) max(10px, env(safe-area-inset-right, 0px)) max(12px, env(safe-area-inset-bottom, 0px)) max(10px, env(safe-area-inset-left, 0px))!important;
-  }
-  .modal-box,
-  #screen-rec .qp-box,
-  #gp-sib-modal > div,
-  #gp-wa-modal > div,
-  #att-settings-modal > div,
-  #att-stats-modal > div,
-  #att-calendar-modal > div,
-  #att-day-edit-modal > div,
-  #att-bus-report-modal > div,
-  #att-bus-students-modal > div,
-  #dl-settings-modal > div,
-  #dl-txn-detail-modal > div,
-  #refno-popup,
-  #pw-prompt-box,
-  .dl-wa-prog-box {
-    max-height:calc(100dvh - 28px)!important;
-    max-height:calc(100vh - 28px)!important;
-    overflow-y:auto!important;
-    -webkit-overflow-scrolling:touch!important;
-    width:100%!important;
-    box-sizing:border-box!important;
-  }
+  .screen{top:0;bottom:calc(54px + env(safe-area-inset-bottom))}
 }
 @media(min-width:769px){.screen{top:0;bottom:0}}
-@media(max-width:380px){
-  .att-header-title,
-  .dl-header-title{display:none!important}
-  #screen-rec .htitle,
-  #screen-ref .hdr-title{font-size:13px!important}
-  .bn-btn{font-size:8.5px!important}
-  .bn-icon{font-size:18px!important}
-}
 
 /* ═══ HOME SCREEN ═══ */
 #screen-home{background:#f2efe8;}
@@ -603,13 +419,7 @@ body{color:var(--text);font-family:var(--sans);min-height:100vh}
 #screen-rec .qp-head-info .qp-name {font-size:18px;font-weight:800;color:var(--purple)}
 #screen-rec .qp-head-info .qp-meta {font-size:12px;color:var(--sub);margin-top:2px}
 #screen-rec .qp-freq-bar {background:var(--purple-l);border:1px solid var(--purple);border-radius:var(--rs);padding:8px 12px;margin-bottom:14px;font-size:12px;color:var(--purple);font-weight:600}
-@media(max-width:600px){
-  .g2{grid-template-columns:1fr}
-  .hdate{display:none}
-  #tab-rec .row:first-child{display:grid;grid-template-columns:1fr auto;gap:8px}
-  #tab-rec #rcq{min-width:0!important}
-  #tab-rec #rcdate{width:130px!important}
-}
+@media(max-width:480px){.g2{grid-template-columns:1fr}.hdate{display:none}}
 
 </style>
 
@@ -722,7 +532,7 @@ body{color:var(--text);font-family:var(--sans);min-height:100vh}
 
 /* TOAST */
 #ref-toast {
-  position:fixed; bottom:calc(72px + env(safe-area-inset-bottom, 0px)); left:50%; transform:translateX(-50%) translateY(100px);
+  position:fixed; bottom:24px; left:50%; transform:translateX(-50%) translateY(100px);
   border-radius:12px; padding:12px 22px; font-size:13px; font-weight:700;
   z-index:9999; transition:transform .35s cubic-bezier(.34,1.56,.64,1), opacity .2s;
   white-space:nowrap; pointer-events:none; box-shadow:0 8px 28px rgba(0,0,0,.18);
@@ -811,13 +621,6 @@ body{color:var(--text);font-family:var(--sans);min-height:100vh}
 /* FILTER BAR */
 #screen-ref .filter-bar {background:var(--bg2);border:1.5px solid var(--border);border-radius:var(--r);padding:12px 14px;margin-bottom:14px;box-shadow:var(--sha)}
 #screen-ref .filter-row {display:flex;gap:7px;flex-wrap:wrap;align-items:flex-end}
-@media(max-width:600px){
-  #screen-ref .filter-bar{padding:10px 12px;margin-bottom:10px}
-  #screen-ref .filter-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  #screen-ref .filter-row #sq{grid-column:1 / -1;min-width:0!important}
-  #screen-ref .filter-row #sf-status,#screen-ref .filter-row #sf-month{width:100%!important;min-width:0!important}
-  #screen-ref .filter-row button{grid-column:1 / -1;width:100%;min-height:40px}
-}
 
 /* SETTINGS */
 #screen-ref .settings-section {background:var(--bg2);border:1.5px solid var(--border);border-radius:var(--r);padding:18px;margin-bottom:18px;box-shadow:var(--sha)}
@@ -1000,17 +803,9 @@ body{color:var(--text);font-family:var(--sans);min-height:100vh}
     <!-- HOME -->
     <div id="screen-home" class="screen active">
       <div class="home-hero">
-        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px">
-          <div>
-            <div class="home-eyebrow">🪷 Lotus International School</div>
-            <div class="home-h1" id="home-greeting">School Suite</div>
-            <div class="home-sub" id="home-date-txt"></div>
-          </div>
-          <div class="home-hero-actions" style="display:flex;align-items:center;gap:8px;flex-shrink:0;margin-top:2px">
-            <button class="hero-act-btn" onclick="toggleTheme()" id="home-theme-btn" title="Toggle Dark/Light Mode" aria-label="Toggle theme">🌙</button>
-            <button class="hero-act-btn" onclick="goTo('settings')" id="home-settings-btn" title="Settings" aria-label="Settings">⚙️</button>
-          </div>
-        </div>
+        <div class="home-eyebrow">🪷 Lotus International School</div>
+        <div class="home-h1" id="home-greeting">School Suite</div>
+        <div class="home-sub" id="home-date-txt"></div>
       </div>
       <div class="home-body">
         <div class="home-cards">
@@ -2944,9 +2739,9 @@ Reason: {reason}"></textarea>
     <div id="screen-att" class="screen">
 
       <!-- HEADER -->
-      <div class="att-header" style="background:#fff;border-bottom:1px solid #e2e8f0;padding:0 14px;height:54px;display:flex;align-items:center;gap:10px;flex-shrink:0;z-index:9">
+      <div style="background:#fff;border-bottom:1px solid #e2e8f0;padding:0 14px;height:54px;display:flex;align-items:center;gap:10px;flex-shrink:0;z-index:9">
         <span style="font-size:20px;flex-shrink:0">🗓️</span>
-        <span class="att-header-title" style="font-size:15px;font-weight:800;color:#0f172a;letter-spacing:-.2px;flex:1">Attendance</span>
+        <span style="font-size:15px;font-weight:800;color:#0f172a;letter-spacing:-.2px;flex:1">Attendance</span>
         <input type="date" id="att-date-input" onchange="attOnDateChange()" style="border:1.5px solid #e2e8f0;border-radius:9px;padding:7px 10px;font-size:13px;font-family:var(--sans);color:#0f172a;background:#f8fafc;outline:none">
         <button onclick="attShowBusReport()" style="background:#f1f5f9;border:1.5px solid #e2e8f0;border-radius:9px;padding:7px 10px;cursor:pointer;font-size:14px" title="Bus-wise Report">🚌</button>
         <button onclick="attOpenSettings()" style="background:#f1f5f9;border:1.5px solid #e2e8f0;border-radius:9px;padding:7px 10px;cursor:pointer;font-size:14px" title="Settings">⚙️</button>
@@ -3129,9 +2924,9 @@ Reason: {reason}"></textarea>
     <div id="screen-due" class="screen">
 
   <!-- HEADER -->
-  <div class="dl-header" style="background:#fff;border-bottom:1px solid #e2e8f0;padding:0 14px;height:54px;display:flex;align-items:center;gap:10px;flex-shrink:0;z-index:9">
+  <div style="background:#fff;border-bottom:1px solid #e2e8f0;padding:0 14px;height:54px;display:flex;align-items:center;gap:10px;flex-shrink:0;z-index:9">
     <span style="font-size:20px;flex-shrink:0">💸</span>
-    <span class="dl-header-title" style="font-size:15px;font-weight:800;color:#0f172a;letter-spacing:-.2px;flex:1">Due List</span>
+    <span style="font-size:15px;font-weight:800;color:#0f172a;letter-spacing:-.2px;flex:1">Due List</span>
     <!-- Outstanding amount moved next to settings -->
     <div style="display:flex;flex-direction:column;align-items:flex-end;gap:1px;margin-right:6px">
       <div style="font-size:15px;font-weight:800;color:#8b5cf6;font-family:'Outfit',sans-serif;line-height:1" id="dl-stat-amount">₹0</div>
@@ -3516,8 +3311,7 @@ Reason: {reason}"></textarea>
               <div id="qr-wipe-state" style="font-size:11px;margin:2px 0 12px 24px;color:#6a6055">Loading status…</div>
 
               <div style="display:flex;flex-direction:column;gap:8px">
-                <button id="qr-part-sync-btn" onclick="qrSyncPartQrs()" style="width:100%;border-radius:10px;padding:10px 12px;font-size:12px;font-weight:700;cursor:pointer;text-align:left;font-family:inherit;background:#f97316;color:#fff;border:none">🔄 Sync Static (Part) QRs — ALL students (Student DB)</button>
-                <button id="qr-part-sync-due-btn" onclick="qrSyncPartQrs('due')" style="width:100%;border-radius:10px;padding:10px 12px;font-size:12px;font-weight:700;cursor:pointer;text-align:left;font-family:inherit;background:#fff7ed;color:#c2410c;border:1.5px solid #f97316">🔄 Sync Static (Part) QRs — only Due List students</button>
+                <button id="qr-part-sync-btn" onclick="qrSyncPartQrs()" style="width:100%;border-radius:10px;padding:10px 12px;font-size:12px;font-weight:700;cursor:pointer;text-align:left;font-family:inherit;background:#f97316;color:#fff;border:none">🔄 Sync Static (Part) QRs — from Student DB</button>
                 <button onclick="qrOpenClosePicker()" style="width:100%;border-radius:10px;padding:10px 12px;font-size:12px;font-weight:700;cursor:pointer;text-align:left;font-family:inherit;background:#fff;color:#dc2626;border:1.5px solid #e8dcc8">🗑️ Close Full QRs… (select or all)</button>
                 <button onclick="qrRefreshStats()" style="width:100%;border-radius:10px;padding:10px 12px;font-size:12px;font-weight:700;cursor:pointer;text-align:left;font-family:inherit;background:transparent;color:#6a6055;border:1.5px dashed #d9cdb6">↻ Refresh counts</button>
               </div>
@@ -3626,13 +3420,8 @@ Reason: {reason}"></textarea>
 <!-- ═══ SETTINGS SCREEN ═══ -->
 <div id="screen-settings" class="screen" style="background:var(--bg);overflow-y:auto">
   <div style="max-width:640px;margin:0 auto;padding:20px 16px 40px">
-    <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
-      <button onclick="goTo('home')" class="hero-act-btn" style="width:36px;height:36px;font-size:14px" title="Back to Home" aria-label="Back">←</button>
-      <div>
-        <div style="font-size:22px;font-weight:900;color:var(--txt);line-height:1.2">⚙️ Settings</div>
-        <div style="font-size:12.5px;color:var(--sub);margin-top:2px">Configure all modules from one place</div>
-      </div>
-    </div>
+    <div style="font-size:22px;font-weight:900;color:var(--txt);margin-bottom:4px">⚙️ Settings</div>
+    <div style="font-size:13px;color:var(--sub);margin-bottom:24px">Configure all modules from one place</div>
 
     <!-- Theme -->
     <div style="background:var(--surf);border:1.5px solid var(--bdr);border-radius:var(--r);padding:16px 18px;margin-bottom:14px;box-shadow:var(--sha)">
@@ -3825,7 +3614,7 @@ function toggleTheme(){
   localStorage.setItem('lis_theme',_isDark?'dark':'light');
   var track=document.getElementById('sb-ttrack');if(track)track.classList.toggle('on',_isDark);
   var lbl=document.getElementById('sb-tlbl');if(lbl)lbl.textContent=_isDark?'Light Mode':'Dark Mode';
-  ['sb-ticon','mdr-ticon','mt-theme-btn','home-theme-btn'].forEach(function(id){var el=document.getElementById(id);if(el)el.textContent=_isDark?'☀️':'🌙';});
+  ['sb-ticon','mdr-ticon','mt-theme-btn'].forEach(function(id){var el=document.getElementById(id);if(el)el.textContent=_isDark?'☀️':'🌙';});
   ['screen-rec','screen-ref'].forEach(function(id){var el=document.getElementById(id);if(el)el.classList.toggle('dark',_isDark);});
   // sync theme buttons inside screens
   var tb=document.getElementById('theme-btn');if(tb)tb.textContent=_isDark?'☀️ Light':'🌙 Dark';
@@ -3837,7 +3626,7 @@ function initTheme(){
   if(_sbCollapsed){document.getElementById('sidebar').classList.add('collapsed');document.getElementById('sb-toggle-btn').textContent='▶';}
   var track=document.getElementById('sb-ttrack');if(track)track.classList.toggle('on',_isDark);
   var lbl=document.getElementById('sb-tlbl');if(lbl)lbl.textContent=_isDark?'Light Mode':'Dark Mode';
-  ['sb-ticon','mdr-ticon','mt-theme-btn','home-theme-btn'].forEach(function(id){var el=document.getElementById(id);if(el)el.textContent=_isDark?'☀️':'🌙';});
+  ['sb-ticon','mdr-ticon','mt-theme-btn'].forEach(function(id){var el=document.getElementById(id);if(el)el.textContent=_isDark?'☀️':'🌙';});
   ['screen-rec','screen-ref'].forEach(function(id){var el=document.getElementById(id);if(el)el.classList.toggle('dark',_isDark);});
 }
 function toggleSidebar(){
@@ -3902,10 +3691,9 @@ async function refreshHomeAttStat(){
     attStat.textContent=p+' present today';
   }catch(e){/* leave last known value on network failure */}
 }
-function checkNav(){var bn=document.getElementById('bottom-nav');if(bn)bn.style.display=window.innerWidth<=768?'flex':'none';}
+function checkNav(){document.getElementById('bottom-nav').style.display=window.innerWidth<=768?'flex':'none';}
 window.addEventListener('resize',checkNav);
 window.addEventListener('load',function(){
-  checkNav();
   initTheme();
   var days=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
   var months=['January','February','March','April','May','June','July','August','September','October','November','December'];
@@ -4135,9 +3923,6 @@ function _rebuildPassesFromMirror(){
       else if(p.date===_today||p.date===_yesterday)_fetchPhotoFromFB(p.id).then(ph=>{if(ph){const sp=S.passes.find(x=>x.id===p.id);if(sp)sp.pickerPhoto=ph;renderAll();}});
     }
   });
-  // Keep locally-created passes that haven't reached Firebase yet (not in mirror, never pushed)
-  const _inArr=new Set(arr.map(p=>p.id));
-  (S.passes||[]).forEach(p=>{if(p&&p.id&&!_inArr.has(p.id)&&!(p.id in _pushedPassSig)){arr.push(p);}});
   arr.sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time));
   S.passes=arr;
   saveLocal();
@@ -4204,7 +3989,7 @@ async function push(k){
     const currentMap={};S.passes.forEach(p=>{if(p&&p.id)currentMap[p.id]=p;});
     const toWrite=[],toDeleteIds=[];
     Object.keys(currentMap).forEach(id=>{
-      const val=_strip(currentMap[id]),sig=_gpStable(val);
+      const val=_strip(currentMap[id]),sig=JSON.stringify(val);
       if(_pushedPassSig[id]!==sig)toWrite.push({id,val,sig});
     });
     Object.keys(_pushedPassSig).forEach(id=>{if(!(id in currentMap))toDeleteIds.push(id);});
@@ -4250,24 +4035,6 @@ document.addEventListener('visibilitychange',()=>{
 function todayStr(){return new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'});}
 function nowT(){return new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true}).replace(/\b(am|pm)\b/gi,function(m){return m.toUpperCase();});}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).substr(2,5);}
-let _gpIdFloor=0;
-function nextGpId(){const p='GP-'+todayStr().slice(2,4);let m=_gpIdFloor;const chk=id=>{if(typeof id==='string'&&id.startsWith(p)){const n=parseInt(id.slice(p.length),10);if(!isNaN(n)&&n>m)m=n;}};for(const x of S.passes){if(x)chk(x.id);}Object.keys(_passesById).forEach(chk);Object.keys(_pushedPassSig).forEach(chk);return p+String(m+1).padStart(4,'0');}
-function _gpStable(v){if(v===null||typeof v!=='object')return JSON.stringify(v);if(Array.isArray(v))return '['+v.map(_gpStable).join(',')+']';return '{'+Object.keys(v).sort().filter(k=>v[k]!==undefined).map(k=>JSON.stringify(k)+':'+_gpStable(v[k])).join(',')+'}';}
-// Atomically reserve the pass ID on Firebase (conditional PUT) so two devices can never overwrite each other's pass
-async function gpClaimId(pass){
-  if(!cfg.url||!cfg.code)return pass;
-  const strip=q=>(q&&q.pickerPhoto&&q.pickerPhoto!=='__has_photo')?{...q,pickerPhoto:null,_hasPhoto:true}:q;
-  for(let i=0;i<20;i++){
-    try{
-      const val=strip(pass);
-      const r=await fetch(`${cfg.url}/${cfg.code}/passes/${pass.id}.json`,{method:'PUT',headers:{'Content-Type':'application/json','if-match':'null_etag'},body:JSON.stringify(val)});
-      if(r.status===412){const n=parseInt(pass.id.slice(-4),10);_gpIdFloor=Math.max(_gpIdFloor,isNaN(n)?0:n);pass.id=nextGpId();continue;}
-      if(r.ok){_pushedPassSig[pass.id]=_gpStable(val);_savePushedSig();}
-      return pass;
-    }catch(err){return pass;} // offline — keep local ID, push() will retry later
-  }
-  return pass;
-}
 function e(s){return s?String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'):''}
 function fmtD(d){if(!d)return'';try{return new Date(d+'T00:00:00').toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'})}catch{return d}}
 let _gpToastT;function gpToast(m,t='ok'){const el=document.getElementById('toast');if(!el)return;el.textContent=m;el.className='show '+t;clearTimeout(_gpToastT);_gpToastT=setTimeout(()=>el.className='',3200);}
@@ -4489,7 +4256,7 @@ async function issuePass(){
   const _issueBtn=document.querySelector('[onclick="issuePass()"]');
   if(_issueBtn){_issueBtn.disabled=true;_issueBtn.textContent='⏳ Issuing…';}
   try{
-  const pass={id:nextGpId(),date:todayStr(),time:nowT(),gateOutTime:null,studentName:cpSel.name,admissionNumber:cpSel.admissionNumber,class:cpSel.class||'',fatherName:cpSel.fatherName||'',motherName:cpSel.motherName||'',pickedUpBy:by,relation:document.getElementById('cprel').value,reason:document.getElementById('cpreason').value.trim(),busNumber:document.getElementById('cpbus').value||cpSel.busNumber||'',pickerPhoto:photo};
+  const pass={id:uid(),date:todayStr(),time:nowT(),gateOutTime:null,studentName:cpSel.name,admissionNumber:cpSel.admissionNumber,class:cpSel.class||'',fatherName:cpSel.fatherName||'',motherName:cpSel.motherName||'',pickedUpBy:by,relation:document.getElementById('cprel').value,reason:document.getElementById('cpreason').value.trim(),busNumber:document.getElementById('cpbus').value||cpSel.busNumber||'',pickerPhoto:photo};
   const stu=S.students.find(s=>s.admissionNumber===pass.admissionNumber);
   clrSel();['cpby','cpreason'].forEach(id=>document.getElementById(id).value='');
   document.getElementById('cprel').value='';document.getElementById('cpbus').value='';clrPhoto();
@@ -4506,7 +4273,6 @@ async function issuePass(){
 // Telegram log, OneDrive, WhatsApp, and the sibling-suggestion check. Used by
 // both the manual "Issue Gate Pass" button and the sibling quick-cut flow.
 async function _gpFinalizePass(pass,stu,isCascade){
-  await gpClaimId(pass);
   // Cache photo locally before push strips it
   if(pass.pickerPhoto&&pass.pickerPhoto!=='__has_photo')_photoCache.set(pass.id,pass.pickerPhoto);
   S.passes.unshift(pass);
@@ -4614,7 +4380,7 @@ async function pickSiblingCutPass(adm,btn){
   }
   if(btn){btn.disabled=true;btn.textContent='⏳ Issuing…';}
   _sibPendingAdms=_sibPendingAdms.filter(a=>a!==adm);
-  const pass={id:nextGpId(),date:todayStr(),time:nowT(),gateOutTime:null,studentName:s.name,admissionNumber:s.admissionNumber,class:s.class||'',fatherName:s.fatherName||'',motherName:s.motherName||'',pickedUpBy:by,relation:(prev&&prev.relation)||'',reason:(prev&&prev.reason)||'',busNumber:s.busNumber||'',pickerPhoto:sibPhoto};
+  const pass={id:uid(),date:todayStr(),time:nowT(),gateOutTime:null,studentName:s.name,admissionNumber:s.admissionNumber,class:s.class||'',fatherName:s.fatherName||'',motherName:s.motherName||'',pickedUpBy:by,relation:(prev&&prev.relation)||'',reason:(prev&&prev.reason)||'',busNumber:s.busNumber||'',pickerPhoto:sibPhoto};
   renderSibList(); // remove this row from the popup right away (finalize may re-add further siblings)
   await _gpFinalizePass(pass,s,true); // true = cascade, keep dismissed-list from this chain
 }
@@ -4778,8 +4544,7 @@ async function issueQuickPass(){
   const _qpBtn=document.querySelector('[onclick="issueQuickPass()"]');
   if(_qpBtn){_qpBtn.disabled=true;_qpBtn.textContent='⏳ Issuing…';}
   try{
-  const pass={id:nextGpId(),date:todayStr(),time:nowT(),gateOutTime:null,studentName:qpSel.name,admissionNumber:qpSel.adm,class:qpSel.cls||'',fatherName:stu?stu.fatherName||'':'',motherName:stu?stu.motherName||'':'',pickedUpBy:by,relation:document.getElementById('qprel').value,reason:document.getElementById('qpreason').value.trim(),busNumber:stu?stu.busNumber||'':'',pickerPhoto:null};
-  await gpClaimId(pass);
+  const pass={id:uid(),date:todayStr(),time:nowT(),gateOutTime:null,studentName:qpSel.name,admissionNumber:qpSel.adm,class:qpSel.cls||'',fatherName:stu?stu.fatherName||'':'',motherName:stu?stu.motherName||'':'',pickedUpBy:by,relation:document.getElementById('qprel').value,reason:document.getElementById('qpreason').value.trim(),busNumber:stu?stu.busNumber||'':'',pickerPhoto:null};
   S.passes.unshift(pass);
   await push('passes');
   gpToast(`⚡ Quick pass issued for ${pass.studentName}`);
@@ -5697,10 +5462,8 @@ async function qrLoop(path,bodyFn,progress){
 function qrPartOn(){ return localStorage.getItem('qr_part_enabled')==='1'; }
 window.qrPartInit=function(){
   var cb=document.getElementById('qr-part-on'); if(cb) cb.checked=qrPartOn();
-  ['qr-part-sync-btn','qr-part-sync-due-btn'].forEach(function(id){
-    var b=document.getElementById(id);
-    if(b){ b.disabled=!qrPartOn(); b.style.opacity=qrPartOn()?'1':'.45'; b.style.cursor=qrPartOn()?'pointer':'not-allowed'; }
-  });
+  var b=document.getElementById('qr-part-sync-btn');
+  if(b){ b.disabled=!qrPartOn(); b.style.opacity=qrPartOn()?'1':'.45'; b.style.cursor=qrPartOn()?'pointer':'not-allowed'; }
   var t=document.getElementById('qr-part-state');
   if(t){ t.textContent=qrPartOn()?'ON — the payment page shows a "Pay full / Pay part" popup (for students that have a Part QR)':'OFF — payment page works as before (Full QR only)'; t.style.color=qrPartOn()?'var(--green-d)':'var(--sub)'; }
 };
@@ -5754,41 +5517,25 @@ window.qrRefreshStats=async function(){
   qrPartLoad();
 };
 
-// mode: undefined/'all' = every student in the Student DB (also removes Part QRs of students that left)
-//       'due'           = only students currently on the Due List (create/update only, NEVER removes anything)
-window.qrSyncPartQrs=async function(mode){
+window.qrSyncPartQrs=async function(){
   if(!qrPartOn()){ qrSay('ℹ️ Part QR is OFF — turn the switch ON above','var(--amber)'); return; }
-  var dueOnly=(mode==='due');
-  var dbStu=((typeof S!=='undefined'&&S.students)||[]);
-  var stu;
-  if(dueOnly){
-    var byAdm={}; dbStu.forEach(function(x){ var a=String(x.admissionNumber||'').trim(); if(a) byAdm[a]=x; });
-    var seen={};
-    stu=(window.dlData||[]).filter(function(x){ return x&&Number(x.balance)>0&&String(x.adm||'').trim(); }).map(function(x){
-      var a=String(x.adm).trim(), db=byAdm[a];
-      return {adm:a,name:(db&&db.name)||x.name||'',cls:(db&&db.class)||x.cls||''};
-    }).filter(function(x){ if(seen[x.adm]) return false; seen[x.adm]=1; return true; });
-    if(!stu.length){ qrSay('⚠️ The Due List is empty — load the Due List first','var(--amber)'); return; }
-  }else{
-    stu=dbStu.map(function(x){
-      return {adm:String(x.admissionNumber||'').trim(),name:x.name||'',cls:x.class||''};
-    }).filter(function(x){ return x.adm; });
-    if(!stu.length){ qrSay('⚠️ The Student DB is empty — run Student Sync in Gate Pass first','var(--amber)'); return; }
-  }
-  var extra=dueOnly?{only_due:true}:{};
+  var stu=((typeof S!=='undefined'&&S.students)||[]).map(function(x){
+    return {adm:String(x.admissionNumber||'').trim(),name:x.name||'',cls:x.class||''};
+  }).filter(function(x){ return x.adm; });
+  if(!stu.length){ qrSay('⚠️ The Student DB is empty — run Student Sync in Gate Pass first','var(--amber)'); return; }
   try{
     qrSay('⏳ Preparing preview…');
-    var d=await qrCall('POST','/sync-part-qrs',Object.assign({students:stu,dry:true},extra));
-    if(!d.create.length&&!d.update&&!d.remove.length){ qrSay('✅ Everything is in sync — '+(dueOnly?('all '+stu.length+' Due List students already have a Part QR'):(d.keep+' Part QRs'))+', nothing to do','var(--green-d)'); return; }
-    var msg=(dueOnly?'Due List: ':'Student DB: ')+stu.length+' students\n\n✅ New Part QRs to create: '+d.create.length
+    var d=await qrCall('POST','/sync-part-qrs',{students:stu,dry:true});
+    if(!d.create.length&&!d.update&&!d.remove.length){ qrSay('✅ Everything is in sync — '+d.keep+' Part QRs, nothing to do','var(--green-d)'); return; }
+    var msg='Student DB: '+stu.length+' students\n\n✅ New Part QRs to create: '+d.create.length
       +'\n✏️ Name/class updates: '+d.update
-      +(dueOnly?'':'\n🗑️ Records to delete (not in the student list): '+d.remove.length);
+      +'\n🗑️ Records to delete (not in the student list): '+d.remove.length;
     if(d.remove.length) msg+='\n    '+d.remove.slice(0,10).map(function(x){ return (x.name||'?')+' ('+x.adm+')'; }).join(', ')+(d.remove.length>10?' …':'');
     msg+='\n\nContinue?';
     if(!confirm(msg)){ qrSay(''); return; }
     var force=false,created=0,removed=0,updated=0,failed=[],guard=0,j=null;
     while(guard++<300){
-      try{ j=await qrCall('POST','/sync-part-qrs',Object.assign({students:stu,force:force},extra)); }
+      try{ j=await qrCall('POST','/sync-part-qrs',{students:stu,force:force}); }
       catch(e){
         if(e.status===409&&e.data&&e.data.remove){
           if(confirm('⚠️ '+e.data.remove+' Part QR records are about to be removed (that is a lot). Are you sure?')){ force=true; continue; }
@@ -10551,53 +10298,12 @@ window.dlSendWhatsApp=function(){
   // ── Create QR for each student first, then send ──
   var proxyUrl=(localStorage.getItem('dl_rzp_proxy_url')||'').replace(/\/+$/,'');
   if(proxyUrl){
-    // Part QR ON → first make sure every student being messaged has a Part QR
-    // (only the missing ones are created), then continue with the Full QRs + send.
-    dlEnsurePartQrs(students,proxyUrl,function(){
-      dlCreateQRsAndSend(students,phoneId,token,tmplName,proxyUrl);
-    });
+    dlCreateQRsAndSend(students,phoneId,token,tmplName,proxyUrl);
   } else {
     // No Razorpay configured → send directly (old flow)
     dlSendBatch(students,phoneId,token,tmplName,0,0,0,[]);
   }
 };
-
-// ── Auto-create missing Part QRs for the students being messaged ──
-// Runs only when the Part QR switch is ON. Students that already have a Part QR
-// are skipped by the worker (nothing is regenerated, nothing is ever removed —
-// only_due). Any failure is non-fatal: the send simply continues with Full QRs.
-function dlEnsurePartQrs(students,proxyUrl,done){
-  if(localStorage.getItem('qr_part_enabled')!=='1'){ done(); return; }
-  var sub=document.getElementById('dl-wa-prog-sub');
-  var db={}; try{ ((typeof S!=='undefined'&&S.students)||[]).forEach(function(x){ var a=String(x.admissionNumber||'').trim(); if(a) db[a]=x; }); }catch(e){}
-  var seen={}, list=[];
-  students.forEach(function(s){
-    var a=String(s.adm||'').trim();
-    if(!a||seen[a]||!(Number(s.balance)>0)) return;
-    seen[a]=1;
-    var d=db[a];
-    list.push({adm:a,name:(d&&d.name)||s.name||'',cls:(d&&d.class)||s.cls||s.class||''});
-  });
-  if(!list.length){ done(); return; }
-  var created=0, guard=0;
-  function step(){
-    if(guard++>300){ done(); return; }
-    if(sub) sub.textContent='Checking Part QRs…'+(created?(' ('+created+' created)'):'');
-    fetch(proxyUrl+'/sync-part-qrs',{
-      method:'POST',
-      headers:dlApiHeaders({'Content-Type':'application/json'}),
-      body:JSON.stringify({students:list,only_due:true})
-    }).then(function(r){ return r.json().then(function(j){ return {ok:r.ok,j:j}; }); })
-      .then(function(x){
-        if(!x.ok||!x.j){ done(); return; }
-        created+=x.j.created||0;
-        if(sub&&created) sub.textContent='Part QRs created: '+created+' · '+(x.j.remaining_create||0)+' left…';
-        if(x.j.remaining_create&&x.j.created) step(); else done();
-      })
-      .catch(function(){ done(); });
-  }
-  step();
-}
 
 // ── Create QR codes for all students, then start sending ──
 function dlCreateQRsAndSend(students,phoneId,token,tmplName,proxyUrl){
@@ -12169,33 +11875,6 @@ function attDisconnWorker(){
 
 function attRefresh(){ attLoadForDate(attViewDate || todayStr()); }
 
-// Live refresh: marks saved in EduNest (or on another phone) reach the worker; while today's Attendance screen is open and nothing is
-// waiting to be saved here, fetch today's statuses quietly every 20 s and redraw only when something changed.
-var _attLiveBusy=false;
-async function attLiveRefresh(){
-  try{
-    var scr=document.getElementById('screen-att');
-    if(_attLiveBusy||!attWorkerUrl||attReadOnly||attSaving||document.hidden||!scr||!scr.classList.contains('active'))return;
-    var date=attViewDate||todayStr(); if(date!==todayStr())return;
-    var pending=Object.keys(attDraft).some(function(a){return (attDraft[a]||'unmarked')!==(attSynced[a]||'unmarked');});
-    if(pending)return;                                   // never throw away marks the user has not saved yet
-    _attLiveBusy=true;
-    var r=await fetch(attWorkerUrl+'/status?date='+date,{cache:'no-store'});
-    var d=r.ok?await r.json():null;
-    var recs=(d&&d.attendance&&typeof d.attendance==='object')?d.attendance:null;
-    if(!recs||attViewDate!==date)return;
-    var sig=function(o){return JSON.stringify(Object.keys(o).sort().map(function(k){return [k,(o[k]||{}).status];}));};
-    if(sig(recs)===sig(attToday))return;
-    pending=Object.keys(attDraft).some(function(a){return (attDraft[a]||'unmarked')!==(attSynced[a]||'unmarked');});
-    if(pending||attSaving)return;                        // the user started marking while we were fetching
-    attToday=recs; attDraft={}; attSynced={};
-    _attTodayLoaded=true; if(typeof refreshHomeAttStat==='function')refreshHomeAttStat();
-    attRenderList();
-  }catch(e){}finally{_attLiveBusy=false;}
-}
-setInterval(attLiveRefresh,20000);
-document.addEventListener('visibilitychange',function(){ if(!document.hidden) attLiveRefresh(); });
-
 async function attLoadToday(){
   var dInput=document.getElementById('att-date-input');
   var t=todayStr();
@@ -12461,7 +12140,7 @@ function attRenderList(){
     var avaC=attAvatarColor(adm||s.name);
     function btn(val,label,solidColor){
       var active=status===val;
-      return '<button class="att-status-btn" '+(attReadOnly?'disabled':'onclick="attMark(\''+adm.replace(/'/g,"\\'")+'\',\''+val+'\')"')+' style="flex-shrink:0;border-radius:50%;cursor:'+(attReadOnly?'default':'pointer')+';border:1.5px solid '+(active?solidColor:'#e2e8f0')+';background:'+(active?solidColor:'#fff')+';color:'+(active?'#fff':'#64748b')+';display:flex;align-items:center;justify-content:center;padding:0">'+label+'</button>';
+      return '<button '+(attReadOnly?'disabled':'onclick="attMark(\''+adm.replace(/'/g,"\\'")+'\',\''+val+'\')"')+' style="width:34px;height:34px;flex-shrink:0;border-radius:50%;font-size:13px;font-weight:800;cursor:'+(attReadOnly?'default':'pointer')+';border:1.5px solid '+(active?solidColor:'#e2e8f0')+';background:'+(active?solidColor:'#fff')+';color:'+(active?'#fff':'#64748b')+';display:flex;align-items:center;justify-content:center;padding:0">'+label+'</button>';
     }
     html+='<div style="background:#fff;border:1.5px solid #f1f5f9;border-radius:12px;padding:10px 12px;margin-bottom:8px;display:flex;align-items:center;gap:10px">'
       +'<div style="width:38px;height:38px;border-radius:10px;background:'+avaC.bg+';color:'+avaC.fg+';display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex-shrink:0">'+initials+'</div>'
