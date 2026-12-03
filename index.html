@@ -9572,6 +9572,13 @@ function clsLabel(c){
   return s;
 }
 
+// Class order that does NOT depend on the exact spelling: "Nursery" / "NURSERY", "Jr Kg" / "Jr.KG" / "LKG", "Sr Kg" / "Sr.KG" / "UKG" all land in the same place,
+// and a class that is not in the list is still shown (at the end) instead of disappearing from the class bar.
+var CLS_ALIAS={'lkg':'jrkg','juniorkg':'jrkg','kg1':'jrkg','ukg':'srkg','seniorkg':'srkg','kg2':'srkg'};
+var CLS_RANK=CLS_ORDER.map(function(c){return String(c).trim().toLowerCase().replace(/[\s.\-_]/g,'');});
+function clsRank(c){var n=String(c||'').trim().toLowerCase().replace(/[\s.\-_]/g,'');n=CLS_ALIAS[n]||n;var i=CLS_RANK.indexOf(n);return i<0?999:i;}
+function clsSorted(keys){return keys.slice().sort(function(a,b){var d=clsRank(a)-clsRank(b);return d||String(a).localeCompare(String(b),undefined,{numeric:true});});}
+
 // ── State ──
 var dlData=[];
 
@@ -9749,8 +9756,8 @@ window.dlBuildClassBar=function dlBuildClassBar(){
   var html='';
   var allActive=dlSelectedClasses.has('all');
   html+=dlPillBtn('all','All',total,allActive);
-  CLS_ORDER.forEach(function(cls){
-    if(!counts[cls])return;
+  clsSorted(Object.keys(counts)).forEach(function(cls){
+    if(!cls||!counts[cls])return;
     var active=!allActive&&dlSelectedClasses.has(cls);
     html+=dlPillBtn(cls,clsLabel(cls),counts[cls],active);
   });
@@ -9842,7 +9849,7 @@ window.dlRender=function(){
   if(sort==='balance-desc')list.sort(function(a,b){return b.balance-a.balance;});
   else if(sort==='balance-asc')list.sort(function(a,b){return a.balance-b.balance;});
   else if(sort==='name')list.sort(function(a,b){return String(a.name||'').localeCompare(String(b.name||''));});
-  else{list.sort(function(a,b){var ia=CLS_ORDER.indexOf(a.cls),ib=CLS_ORDER.indexOf(b.cls);if(ia!==ib)return ia-ib;return String(a.name||'').localeCompare(String(b.name||''));});}
+  else{list.sort(function(a,b){var ia=clsRank(a.cls),ib=clsRank(b.cls);if(ia!==ib)return ia-ib;if(a.cls!==b.cls)return String(a.cls).localeCompare(String(b.cls));return String(a.name||'').localeCompare(String(b.name||''));});}
 
   dlUpdateStats(list);
 
@@ -9862,8 +9869,7 @@ window.dlRender=function(){
   if(sort==='class'){
     var groups={};
     list.forEach(function(s){(groups[s.cls]=groups[s.cls]||[]).push(s);});
-    var _clsKeys=CLS_ORDER.slice();
-    Object.keys(groups).forEach(function(k){ if(_clsKeys.indexOf(k)===-1) _clsKeys.push(k); });
+    var _clsKeys=clsSorted(Object.keys(groups));
     _clsKeys.forEach(function(cls){
       if(!groups[cls])return;
       var grp=groups[cls];
