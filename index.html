@@ -9556,6 +9556,15 @@ function importAllSettings(input){
 var DL_STORE_KEY='dl_data_v1';
 var DL_MODE_KEY='dl_class_mode_v1'; // 'single' | 'multi'
 
+// Class WITHOUT the section: "4th-A" / "4th - B" -> "4th". Grouping, sorting, the class filter and the
+// class bar all match on the plain class (CLS_ORDER), so a section suffix from older data is stripped.
+function dlNormCls(c){
+  var s=String(c==null?'':c).trim();
+  var m=/^(.+?)\s*-\s*[A-Za-z0-9]{1,2}$/.exec(s);
+  if(m){ var b=m[1].trim().toLowerCase(); if(CLS_ORDER.some(function(x){return x.toLowerCase()===b;})) return CLS_ORDER.filter(function(x){return x.toLowerCase()===b;})[0]; }
+  return s;
+}
+function dlNormList(a){ a.forEach(function(x){ if(x&&x.cls!=null) x.cls=dlNormCls(x.cls); }); return a; }
 // ── Class sort order ──
 var CLS_ORDER=["Pre Nursery","Pre-Nursery","NURSERY","Jr.KG","Sr.KG","1st","2nd","3rd","4th","5th","6th","7th","8th","9th","10th","11th","12th"];
 
@@ -9579,7 +9588,7 @@ var dlData=[];
 function dlLoadData(){
   try{
     var saved=localStorage.getItem(DL_STORE_KEY);
-    if(saved){dlData=JSON.parse(saved).filter(function(s){return s&&Number(s.balance)>0;});window.dlData=dlData;}
+    if(saved){dlData=dlNormList(JSON.parse(saved).filter(function(s){return s&&Number(s.balance)>0;}));window.dlData=dlData;}
     else if(window.dlData&&window.dlData.length){
       // localStorage empty (quota/security) but Firebase already loaded data
       dlData=window.dlData;
@@ -9958,7 +9967,7 @@ document.head.insertAdjacentHTML('beforeend','<style>#screen-due.active{display:
   try{
     var saved=localStorage.getItem(DL_STORE_KEY);
     if(saved){
-      dlData=JSON.parse(saved).filter(function(s){return s&&Number(s.balance)>0;});window.dlData=dlData;
+      dlData=dlNormList(JSON.parse(saved).filter(function(s){return s&&Number(s.balance)>0;}));window.dlData=dlData;
     } else {
       dlUseEmbedded();
     }
@@ -10591,7 +10600,7 @@ function dlFbRebuildFromMirror(){
   var list=Object.keys(_dlFbById).map(function(adm){
     var r=_dlFbById[adm];
     if(!r||typeof r!=='object') return null;
-    return { adm:String(r.adm||adm), name:r.name||'', cls:r.cls||'', mob:r.mob||'', due:0, recv:0, balance:Number(r.balance)||0 };
+    return { adm:String(r.adm||adm), name:r.name||'', cls:dlNormCls(r.cls||''), mob:r.mob||'', due:0, recv:0, balance:Number(r.balance)||0 };
   }).filter(function(s){ return s && s.balance>0; });   // 0 / minus balance = nothing due -> not in Due List
   dlData=list; window.dlData=list;
   try{ localStorage.setItem(DL_STORE_KEY, JSON.stringify(list)); }catch(e){}
@@ -10725,7 +10734,7 @@ window.dlPushFileChange = function(inp){
         payload[adm] = {
           adm: adm,
           name: String(r[cName]||'').trim(),
-          cls: cCls>=0 ? String(r[cCls]||'').trim() : '',
+          cls: cCls>=0 ? dlNormCls(String(r[cCls]||'').trim()) : '',
           mob: cMob>=0 ? String(r[cMob]||'').replace(/\D/g,'') : '',
           balance: parseFloat(r[cBal])||0
         };
